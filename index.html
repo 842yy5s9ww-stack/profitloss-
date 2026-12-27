@@ -4,9 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
 <title>P/L % Calculator</title>
 
+<!-- APP ICON -->
 <link rel="apple-touch-icon" href="icon.PNG">
 <link rel="icon" type="image/png" href="icon.PNG">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,9 +14,7 @@
 <meta name="theme-color" content="#145c3a">
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   font-family: Arial, sans-serif;
@@ -38,7 +36,6 @@ body {
 h1 {
   text-align: center;
   color: #145c3a;
-  margin-top: 5px;
 }
 
 .subtitle {
@@ -124,38 +121,29 @@ button.clear {
 </head>
 
 <body>
-
 <div class="container">
 
   <h1>P/L %</h1>
   <div class="subtitle">Profit / Loss Calculator</div>
 
   <div class="toggle">
-    <button id="profitBtn"
-      class="active" onclick="setMode('profit')">
-      กำไร (%)
-    </button>
-
+    <button id="profitBtn" class="active"
+      onclick="setMode('profit')">กำไร (%)</button>
     <button id="lossBtn"
-      onclick="setMode('loss')">
-      ขาดทุน (%)
-    </button>
+      onclick="setMode('loss')">ขาดทุน (%)</button>
   </div>
 
   <label>ราคาขาย (บาท)</label>
   <input id="sale" type="number"
-    placeholder="กรอกราคาขาย"
-    step="any">
+    placeholder="กรอกราคาขาย" step="any">
 
   <label>ต้นทุน (บาท)</label>
   <input id="cost" type="number"
-    placeholder="กรอกต้นทุน"
-    step="any">
+    placeholder="กรอกต้นทุน" step="any">
 
   <label id="percentLabel">กำไร (%)</label>
   <input id="percent" type="number"
-    placeholder="กรอกเปอร์เซ็นต์"
-    step="any">
+    placeholder="กรอกเปอร์เซ็นต์" step="any">
 
   <button class="calculate" onclick="calculate()">
     คำนวณช่องที่เหลือ
@@ -192,9 +180,14 @@ function calculate() {
   const costInput = document.getElementById("cost");
   const percentInput = document.getElementById("percent");
 
-  const sale = saleInput.value.trim() === "" ? null : Number(saleInput.value);
-  const cost = costInput.value.trim() === "" ? null : Number(costInput.value);
-  const percent = percentInput.value.trim() === "" ? null : Number(percentInput.value);
+  const sale = saleInput.value.trim() === ""
+    ? null : Number(saleInput.value);
+
+  const cost = costInput.value.trim() === ""
+    ? null : Number(costInput.value);
+
+  const percent = percentInput.value.trim() === ""
+    ? null : Number(percentInput.value);
 
   const values = [sale, cost, percent];
   const filled = values.filter(v => v !== null);
@@ -210,14 +203,15 @@ function calculate() {
   }
 
   const factor = mode === "profit" ? 1 : -1;
-  let result;
 
   if (sale === null) {
-    result = cost * (1 + factor * percent / 100);
+    const result = cost * (1 + factor * percent / 100);
+
     if (result < 0) {
       alert("เปอร์เซ็นต์นี้ทำให้ราคาขายติดลบ");
       return;
     }
+
     saleInput.value = result.toFixed(2);
   }
 
@@ -229,8 +223,7 @@ function calculate() {
       return;
     }
 
-    result = sale / denominator;
-    costInput.value = result.toFixed(2);
+    costInput.value = (sale / denominator).toFixed(2);
   }
 
   else {
